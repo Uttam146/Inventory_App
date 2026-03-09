@@ -1,0 +1,42 @@
+{
+  "name": "inventory-management",
+  "version": "1.0.0",
+  "author": "Uttam Rawat",
+  "description": "Inventory Management Desktop Application",
+  "homepage": "https://example.com",
+  "main": "electron.js",
+  "scripts": {
+    "build": "cd frontend && npm run build",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.inventory.management",
+    "productName": "InventoryManagement",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "electron.js",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Uttam Rawat <uttam@example.com>"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}
